@@ -147,7 +147,7 @@ CRISP Report
 
 General [Yannis]
 + Proposed module design, flow and input and ouput of modules.
-![](./images/module_design.png)
+![](https://github.com/UWHustle/hustle/raw/master/meetings%20log/images/module_design.png)
 
 ---
 10/01/2018
