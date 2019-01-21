@@ -1,3 +1,81 @@
+1/21/2019
+Update:
+	New parse structure for optimizer->execution
+		Extensible json representation
+	Plan to strip out extra pieces from Quickstep eventually since we only need the optimizer.
+		Interface should be clean due to wrapper layer abstraction.
+	How do we get data into the system?
+		Currently with tests.
+		Do we want a programatic interface?
+			Should wrap the execution engine in an API layer to build the physical plan easily.
+				Want to be able to deal with this level, even if we lose the optimization.
+					For example: If we want a platform that does graph analytics AND normal relational work -> We need an execution engine that can handle both, which differs at a very low level.
+					Another example: Unifying an optimizer for graph and relational is really difficult, whereas building a single one is fast.  However, the fast one is slow.
+
+Kevin
+   Want to clean up the quickstep compiling
+	Type system is the biggest chunk
+   What Join syntax should we use?
+   Want to add full join syntax.
+
+Matt
+	Did the clean up in the parser interface
+	Currently run existing optimizations
+		Want to add DISTINCT support - will require another hash table
+	Execution engine currently only supports cross joins
+		Want to add NULL support so we can do other joins
+
+Somya
+	Added some predicate support in the Project operator
+		Scan the table to generate a bit-vector and then scan the table again to output.
+	Add a custom function like “matches last 3 integers in IP address”
+		Will need optimizer to pass through unknown function somehow.
+		Will need execution parser to parse it.
+		Will need a catalog of custom functions in the execution engine.
+		Will need execution engine to execute these -> Project needs 
+
+Work efforts:
+Build column-store abstraction -> replace the current “tuple” loop with an abstraction.
+    Robert can tackle this.
+Programmer interface for the execution engine.
+    Somya will start thinking about that as she wraps up other work.
+Create table + Insert
+Strip out pieces of Quickstep -> Delay this in favor of functionality, unless it makes you happy.
+Joins in parser + resolver
+    Kevin
+LIMIT for testing
+Aggregation - Add a way to specify Group By
+    Matt
+
+
+CIDR Talks:
+Store data in the DNA molecule.
+    DNA is a molecule that knows how to survive naturally for 20,000 years.
+    Compared to 5-70 years with digital media.
+    Density is super high
+
+Papers:
+Need to make a case for Predicate Locks on high performance in front of the database.
+    “Building new engine Hustle, going to run TPC-C and TATP on top of Hustle with new method to show we have high performance (sans-recovery) and it runs as an independent service.”
+    Will need b-tree indexes.
+    Quickstep and Stanford both have templates.
+    What will it take to run TPC-C?
+    Robert and Kevin to work on this.
+Job benchmark stuff - Yannis knows
+    How much machine learning for query optimization?
+ImageJ Data Layer
+  What does it take to save experiments from ImageJ into a database.
+    Tracking input, operations, results.
+    Build analytics around that.
+    Use cases
+       Track what they did
+       Share what they did
+       Cache results for batches you appended.
+       Human productivity improvements.
+
+
+
+-----------------------------------
 12/10/2018
 Optimizer [Yannis]
 + Reduced build time of quickstep.
